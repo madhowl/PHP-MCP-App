@@ -1,0 +1,25 @@
+{
+  "name": "php-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server для PHP-разработки с Agent Skills",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "mcp",
+    "php",
+    "agent",
+    "skills"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

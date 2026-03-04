@@ -1,0 +1,78 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow">
+                <div class="card-body p-5">
+                    <h1 class="mb-4">
+                        <i class="bi bi-info-circle text-primary"></i>
+                        О проекте
+                    </h1>
+                    
+                    <p class="lead">
+                        PHP MCP Server — это набор инструментов для локальной PHP-разработки 
+                        с интеграцией AI-агентов через Model Context Protocol.
+                    </p>
+                    
+                    <hr class="my-4">
+                    
+                    <h3><i class="bi bi-box text-primary"></i> Стек технологий</h3>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check2 text-success"></i> <strong>PHP 8.1+</strong> — современная версия PHP</li>
+                        <li><i class="bi bi-check2 text-success"></i> <strong>Twig 3</strong> — шаблонизатор от Symfony</li>
+                        <li><i class="bi bi-check2 text-success"></i> <strong>Bootstrap 5</strong> — UI фреймворк</li>
+                        <li><i class="bi bi-check2 text-success"></i> <strong>Monolog</strong> — PSR-3 логгер</li>
+                        <li><i class="bi bi-check2 text-success"></i> <strong>PHPUnit</strong> — тестирование</li>
+                        <li><i class="bi bi-check2 text-success"></i> <strong>PHPStan</strong> — статический анализ</li>
+                    </ul>
+                    
+                    <hr class="my-4">
+                    
+                    <h3><i class="bi bi-gear text-primary"></i> PSR Стандарты</h3>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <strong>PSR-4</strong>
+                                <p class="mb-0 small text-muted">Автолоад классов</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <strong>PSR-3</strong>
+                                <p class="mb-0 small text-muted">Логгер интерфейс</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <strong>PSR-7</strong>
+                                <p class="mb-0 small text-muted">HTTP сообщения</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4">
+                    
+                    <h3><i class="bi bi-robot text-primary"></i> MCP Agent Skills</h3>
+                    <p>
+                        AI-агент может использовать следующие навыки:
+                    </p>
+                    <ul>
+                        <li>Проверка синтаксиса PHP</li>
+                        <li>Запуск тестов PHPUnit</li>
+                        <li>Генерация кода по шаблонам</li>
+                        <li>Работа с базой данных</li>
+                        <li>Управление Composer зависимостями</li>
+                    </ul>
+                    
+                    <div class="alert alert-info mt-4">
+                        <i class="bi bi-lightbulb"></i>
+                        <strong>Совет:</strong> Используйте MCP сервер для автоматизации рутинных задач разработки.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
