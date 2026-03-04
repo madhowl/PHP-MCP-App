@@ -1,0 +1,301 @@
+{% extends 'layouts/base.html.twig' %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="bi bi-book-half text-primary"></i>
+                Документация PHP MCP Server
+            </h1>
+            <p class="lead text-muted">
+                MCP сервер и Agent Skills для PHP-разработки с Bootstrap 5, Twig и PSR стандартами
+            </p>
+            <div class="badge bg-primary me-2">v2.0.0</div>
+            <div class="badge bg-success">PHP 8.1+</div>
+            <div class="badge bg-info">Twig 3</div>
+            <div class="badge bg-warning">Bootstrap 5</div>
+        </div>
+    </div>
+
+    <!-- Быстрые команды -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <i class="bi bi-terminal"></i> Быстрый старт
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <code class="d-block p-2 bg-light rounded">npm install</code>
+                        </div>
+                        <div class="col-md-3">
+                            <code class="d-block p-2 bg-light rounded">composer install</code>
+                        </div>
+                        <div class="col-md-3">
+                            <code class="d-block p-2 bg-light rounded">npm start</code>
+                        </div>
+                        <div class="col-md-3">
+                            <code class="d-block p-2 bg-light rounded">composer dev</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Инструменты MCP -->
+    <div class="row mb-5" id="tools">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-tools text-primary"></i>
+                MCP Инструменты
+                <span class="badge bg-secondary ms-2">19 инструментов</span>
+            </h2>
+            
+            <div class="accordion" id="toolsAccordion">
+                {% for category, categoryTools in tools %}
+                <div class="accordion-item">
+                    <h3 class="accordion-header" id="heading{{ category }}">
+                        <button class="accordion-button {{ loop.index > 1 ? 'collapsed' : '' }}" 
+                                type="button" 
+                                data-bs-toggle="collapse" 
+                                data-bs-target="#collapse{{ category }}">
+                            <i class="bi bi-{{ category == 'PHP' ? 'cpu' : (category == 'Twig' ? 'filetype-twig' : (category == 'Bootstrap 5' ? 'bootstrap-fill' : (category == 'PSR' ? 'box' : 'folder'))) }} me-2"></i>
+                            {{ category }}
+                            <span class="badge bg-primary ms-auto">{{ categoryTools|length }}</span>
+                        </button>
+                    </h3>
+                    <div id="collapse{{ category }}" 
+                         class="accordion-collapse collapse {{ loop.index == 1 ? 'show' : '' }}" 
+                         data-bs-parent="#toolsAccordion">
+                        <div class="accordion-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Инструмент</th>
+                                            <th>Описание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for tool in categoryTools %}
+                                        <tr>
+                                            <td>
+                                                <code class="text-primary">{{ tool.name }}</code>
+                                            </td>
+                                            <td>{{ tool.desc }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Примеры использования -->
+    <div class="row mb-5" id="examples">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-lightbulb text-warning"></i>
+                Примеры использования
+            </h2>
+            
+            <div class="row g-4">
+                {% for example in examples %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <span class="badge bg-info mb-2">{{ example.category }}</span>
+                            <h5 class="card-title">{{ example.title }}</h5>
+                            <pre class="bg-light p-3 rounded"><code>{{ example.code }}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Composer зависимости -->
+    <div class="row mb-5" id="dependencies">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-box text-success"></i>
+                Composer зависимости
+            </h2>
+            
+            <div class="row g-4">
+                {% for category, packages in dependencies %}
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-success text-white">
+                            <i class="bi bi-{{ category == 'Основные' ? 'star' : 'wrench' }}"></i>
+                            {{ category }}
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            {% for package in packages %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ package.name }}</strong>
+                                    <small class="text-muted d-block">{{ package.desc }}</small>
+                                </div>
+                                <span class="badge bg-secondary">{{ package.version }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Composer скрипты -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-play-circle text-danger"></i>
+                Composer скрипты
+            </h2>
+            
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Команда</th>
+                            <th>Описание</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>composer test</code></td>
+                            <td>Запуск PHPUnit тестов</td>
+                        </tr>
+                        <tr>
+                            <td><code>composer phpstan</code></td>
+                            <td>Статический анализ (level 5)</td>
+                        </tr>
+                        <tr>
+                            <td><code>composer cs-fix</code></td>
+                            <td>Форматирование кода (PSR-12)</td>
+                        </tr>
+                        <tr>
+                            <td><code>composer cs-check</code></td>
+                            <td>Проверка стиля (dry-run)</td>
+                        </tr>
+                        <tr>
+                            <td><code>composer dev</code></td>
+                            <td>Запуск встроенного сервера</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- PSR стандарты -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-patch-check text-info"></i>
+                PSR Стандарты
+            </h2>
+            
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary">PSR-4</h3>
+                            <p class="text-muted mb-0">Автолоад классов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary">PSR-3</h3>
+                            <p class="text-muted mb-0">Логгер интерфейс</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary">PSR-7</h3>
+                            <p class="text-muted mb-0">HTTP сообщения</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary">PSR-12</h3>
+                            <p class="text-muted mb-0">Стиль кода</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Структура проекта -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">
+                <i class="bi bi-folder text-warning"></i>
+                Структура проекта
+            </h2>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <pre class="mb-0"><code class="text-dark">php-mcp/
+├── index.js                  # MCP сервер (19 инструментов)
+├── composer.json             # PHP зависимости (PSR-4 autoload)
+├── src/
+│   ├── Controller/
+│   │   ├── HomeController.php
+│   │   └── DocumentationController.php
+│   ├── Service/
+│   │   └── FrontService.php
+│   ├── Model/
+│   └── Repository/
+├── templates/
+│   ├── layouts/base.html.twig
+│   └── pages/
+│       ├── home.html.twig
+│       ├── about.html.twig
+│       └── documentation.html.twig
+├── public/
+│   └── index.php             # Точка входа
+├── tests/Unit/
+├── logs/
+└── var/cache/</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Плавная прокрутка к якорям
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+{% endblock %}

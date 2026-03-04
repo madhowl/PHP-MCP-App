@@ -43,6 +43,11 @@ try {
             $controller = new \App\Controller\HomeController($twig, $logger);
             echo $controller->about();
             break;
+        case '/docs':
+        case '/documentation':
+            $controller = new \App\Controller\DocumentationController($twig, $logger);
+            echo $controller->index();
+            break;
         default:
             http_response_code(404);
             echo $twig->render('pages/404.html.twig', ['uri' => $requestUri]);
